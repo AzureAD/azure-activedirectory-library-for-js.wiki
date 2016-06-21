@@ -1,4 +1,5 @@
-## Q. My app is re-loading every time adal renews a token. What can I do?
+## Q1. My app is re-loading every time adal renews a token. What can I do?
+
 Adal uses iframes to renew tokens silently in the background. AAD returns the token back to the `redirect_uri` specified in the token request (this `redirect_uri` must be registered with AAD). Since the response is a 302, it results in the html corresponding to the `redirect_uri` getting loaded in the iframe. Usually, it's the app's root/default page. This causes an app's reload. In other cases, if the app's root page requires authentication, it might lead to nested iframes or xframe deny error.
 Since, adal cannot cancel the 302 issued by AAD, it cannot prevent the `redirect_uri` from getting loaded in the iframe. But, there are workarounds for this that one can use to avoid the entire app reloading again or other errors caused because of this:
 
@@ -57,6 +58,12 @@ Since, adal cannot cancel the 302 issued by AAD, it cannot prevent the `redirect
 
 `
 
+## Q2. Adal goes into infinite loop when renewing token and creating nested iframes. How can I resolve it?
 
+The root cause for this is same as Q1. Please try one of the solutions suggested above.
+
+## Q3. I get this error "Refused to display ... in a frame because it set 'X-Frame-Options' to 'DENY'. What can I do?
+
+The root cause for this is same as Q1. Please try one of the solutions suggested above.
    
   
