@@ -4,7 +4,7 @@ Since, adal cannot cancel the 302 issued by AAD, it cannot prevent the redirect_
 
 * **Specify a different html for the iframe:**
 
-    Set redirect_uri property on config to a simple page, that does not require authentication and does not run any intensive Javascript code. You have to make sure that it matches with the redirect_uri registered in AAD portal. This will not affect user's login experience as Adal saves the start page when user begins the login process and redirects back to the exact location after login is completed.
+    Set redirect_uri property on config to a simple page, that does not require authentication. You have to make sure that it matches with the redirect_uri registered in AAD portal. This will not affect user's login experience as Adal saves the start page when user begins the login process and redirects back to the exact location after login is completed.
 
     Here is an example of template html you can use. You will need to make some modifications for this to work with your specific app:
 
