@@ -58,7 +58,7 @@ Since, adal cannot cancel the 302 issued by AAD, it cannot prevent the `redirect
 
 `
 
-## Q2. Adal goes into infinite loop when renewing token and creating nested iframes. How can I resolve it?
+## Q2. Adal goes into infinite loop when renewing token and create nested iframes. How can I resolve it?
 
 The root cause for this is same as Q1. Please try one of the solutions suggested above.
 
