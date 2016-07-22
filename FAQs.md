@@ -34,4 +34,32 @@ The root cause for this is same as [Q1](https://github.com/AzureAD/azure-actived
 
 The root cause for this is same as [Q1](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/FAQs#q1-my-app-is-re-loading-every-time-adal-renews-a-token-what-can-i-do). Please try one of the solutions suggested in the answer.
    
+## Q5. How to use a Popup for Login/Authentication process.
+Adal use a displayCall function which is a property of the config object which when set is used to accomplish user defined way of handling the navigation during the Login process. The displayCall function opens a popup window and sets it location to the authentication endpoint in Azure AD. It then sets up a timer that periodically checks if the pop up page URL matches the Redirect URL, which will happen after successful authentication. Upon successful authentication, the popup will be redirected to your Redirect/Reply URL and an id token will be passed along in the hash of the URL. Once the popup redirects back to the Redirect URL, we copy the hash of the popup window and move it to the hash of the main browser window. We then call the ADAL's handleWindowCallback method to extract the hash from the main window and close the pop up window. For all this to work, the Redirect/Reply URL of the your application registered in Azure AD should match the redirectUri property of the config object. 
+Below is a sample of the code snippet that you can add to the config object to implement the LOGIN using a pop up window:
+```
+     window.config = {
+        redirectUri:'https://localhost:44302/',
+        displayCall: function (urlNavigate) {
+            var popupWindow = window.open(urlNavigate, "login", 'width=483, height=600');
+            if (popupWindow && popupWindow.focus)
+                popupWindow.focus();
+            var pollTimer = window.setInterval(function () {
+                if (!popupWindow || popupWindow.closed || popupWindow.closed === undefined) {
+                    window.clearInterval(pollTimer);
+                }
+                try {
+                    if (popupWindow.document.URL.indexOf(window.config.redirectUri) != -1) {
+                        window.clearInterval(pollTimer);
+                        window.location.hash = popupWindow.location.hash;
+                        authContext.handleWindowCallback();
+                        popupWindow.close();
+                    }
+                } catch (e) {
+                }
+            }, 20);
+        }
+    };
+```
+One thing to note is that if the Redirect URL is set to the application's root page, the app will be reloaded in the popup. To prevent this, you need to create an empty html page in your application and set the Redirect URL of the app in Azure AD and the redirectUri property of the config object to that empty html page('https://localhost:44302/loginHandler.html'). 
   
