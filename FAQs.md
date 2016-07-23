@@ -61,7 +61,8 @@ Below are code snippets, you can add to the config object of your apps using pla
                 }
             }, 20);
         }
-    };```
+    };
+```
 * **Code snippet for apps using Adal-angular:**
 ```
   adalProvider.init(
