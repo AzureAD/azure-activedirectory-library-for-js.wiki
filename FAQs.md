@@ -90,5 +90,5 @@ Below are code snippets, you can add to the config object of your apps using pla
         $httpProvider
         );
 ```
-One thing to note is that the Redirect URL is set to the app's root page by default. This leads to the app being reloaded in the popup. To prevent this, you need to create an empty html page in your application and set the Redirect URL of the app in Azure AD and the redirectUri property of the config object to an empty html page('https://localhost:44302/loginHandler.html') as shown in the code snippet. 
+One thing to note is that the Redirect URL is set to the app's root page by default. This leads to the app being reloaded in the popup. The root cause for this is same as [Q1](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/FAQs#q1-my-app-is-re-loading-every-time-adal-renews-a-token-what-can-i-do). Please try one of the solutions suggested in the answer. 
   
