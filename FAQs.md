@@ -34,13 +34,17 @@ The root cause for this is same as [Q1](https://github.com/AzureAD/azure-actived
 
 The root cause for this is same as [Q1](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/FAQs#q1-my-app-is-re-loading-every-time-adal-renews-a-token-what-can-i-do). Please try one of the solutions suggested in the answer.
    
-## Q5. How to use a Popup for Login/Authentication process.
-Adal uses a displayCall function which is a property of the config object which when set, is used to accomplish user defined way of handling the navigation during the login process. The displayCall function opens a popup window and sets it location to the authorization endpoint in Azure AD. It then sets up a timer that periodically checks if the pop up page URL matches the Redirect URL, which will happen in the case of login success/failure. Upon successful authentication, the popup will be redirected to your Redirect/Reply URL and an id token will be passed along in the hash of the URL. Once the popup redirects back to the Redirect URL, we copy the hash of the popup window and move it to the hash of the main browser window. We then call the Adal's handleWindowCallback method to extract the hash from the main window and close the pop up window. For all this to work, the Redirect/Reply URL of the your application registered in Azure AD should match the redirectUri property of the config object. 
-Below are code snippets, you can add to the config object of your apps using plain Adal or Adal-angular:
+## Q5. How to use a Popup for Login/Authentication process?
+Out-of-box support is provided in 1.0.12 and later versions of adal. Developers only need to set `popUp: true` on the config object.
+
+**For older versions:**  
+Developers can use the `displayCall` method on the config object to define custom way of handling navigation during login process.
+
+**Explaining Code Snippet:** The `displayCall` function opens a popup window and sets it's location to the login request url created by adal. It then sets up a timer that periodically checks if the pop up window URL contains the redirect URL, which will happen when login process is completed. When the above condition is true, it copies the hash of the popup window and move it to the hash of the main browser window. It then calls the Adal's handleWindowCallback method to extract the hash from the main window and close the pop up window. For all this to work, the redirect Uri of the application registered in Azure AD should match the redirectUri property of the config object. 
+Below are the code snippets that you can add to the config object of your apps:
 * **Code snippet for apps using plain Adal:**
 ```
      window.config = {
-        redirectUri:'https://localhost:44302/loginHandler.html',//to avoid app reload inside the popup
         displayCall: function (urlNavigate) {
             var popupWindow = window.open(urlNavigate, "login", 'width=483, height=600');
             if (popupWindow && popupWindow.focus)
@@ -67,7 +71,7 @@ Below are code snippets, you can add to the config object of your apps using pla
 ```
   adalProvider.init(
         {
- redirectUri:'https://localhost:44302/loginHandler.html',//to avoid app reload inside the popup                    displayCall: function (urlNavigate) {
+          displayCall: function (urlNavigate) {
                 var popupWindow = window.open(urlNavigate, "login", 'width=483, height=600');
                 if (popupWindow && popupWindow.focus)
                     popupWindow.focus();
