@@ -112,7 +112,7 @@ One thing to note is that the Redirect URL is set to the app's root page by defa
 **Solution:** User (or admin) needs to allow the 3rd party cookies for adal JS to work properly.
 
 ## Q7. Token renewal operation failed due to timeout.
-Starting in 1.0.12, Adal added timeout to acquireToken method. It waits for 6 seconds to receive response from AAD for a given acquire token request. If no response is send within this time, adal sends this timeout error to the application. There are several reasons this might happen:
+Starting in 1.0.12, Adal added timeout to acquireToken method. It waits for 6 seconds to receive response from AAD for a given acquire token request. If no response is sent within this time interval, adal sends the timeout error to the application. There are several reasons this might happen:
 
 1. **Using Plain Js (non-angular)**: Ensure that `adal.handleWindowCallback` method is called when AAD sends the response to `redirectUri`. Whatever code is executed when the `redirectUri` page is loaded should ensure that handleWindowCallback method is called.
 
