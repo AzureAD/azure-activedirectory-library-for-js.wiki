@@ -119,4 +119,6 @@ Starting in 1.0.12, Adal added timeout to acquireToken method. It waits for 6 se
 2. **Invalid RedirectUri**: If redirectUri is not one of the registered redirectUris, then AAD will not send the response to the redirectUri, instead return html with error. Adal cannot process this html, hence return the timeout error since it did not receive any response in url fragements.
 
 3. **LocationChangeHandler not getting called when using angular**: Please ensure that locationChangeHandler in adal-angular.js must be called with the response from AAD. If that is not being called, then something is wrong. Providing logs and traces can help us find the issue.
-   
+
+## Q8. Issues authenticating and acquiring tokens due to infinite redirect loops only on the Edge browser
+Certain issues have been reported when using ADAL.js with the Microsoft Edge version 40.15063.0.0. Please take a look at [this page of known issues](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/Known-issues-on-Edge) for details and workarounds before filing a new issue.
