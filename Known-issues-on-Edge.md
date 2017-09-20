@@ -17,7 +17,7 @@ Please make sure to test that your issue is occurring only on the specific versi
 
 1. As a first step to get around these issues, please ensure that the application domain and `login.microsoftonline.com` are added as trusted sites in the security settings of the browser, so that they belong to the same security zone.
 To do so, please follow these steps:
-- Open **Internet Explorer** and click on the **settings**(gear icon) in the top right corner
+- Open **Internet Explorer** and click on the **settings** (gear icon) in the top right corner
 - Select **Internet Options**
 - Select the **Security** tab
 - Under the **Trusted Sites** option, click on the **sites** button and add the URLs in the dialog box that opens.
