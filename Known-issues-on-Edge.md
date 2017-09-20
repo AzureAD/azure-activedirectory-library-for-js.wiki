@@ -14,7 +14,7 @@ When an application running on Edge tries to acquire a token for a resource, the
 
 ## Workarounds
 Please make sure to test that your issue is occurring only on the specific version of Edge browser and works on the other browsers before adopting these workarounds.  
-1. As a first step to get around these issues, please ensure that the application domain and `login.microsoftonline.com` are added as trusted sites in the security settings of the browser, so that they belong to the same security zone.
+1. As a first step to get around these issues, please ensure that the application domain, `login.microsoftonline.com` and any other sites involved in the redirects of the authentication flow are added as trusted sites in the security settings of the browser, so that they belong to the same security zone.
 To do so, please follow these steps:
 - Open **Internet Explorer** and click on the **settings** (gear icon) in the top right corner
 - Select **Internet Options**
