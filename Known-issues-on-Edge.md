@@ -13,8 +13,7 @@ When an application running on Edge tries to acquire a token for a resource, the
 `Error :login_required; Error description:AADSTS50058: A silent sign-in request was sent but no user is signed in. The cookies used to represent the user's session were not sent in the request to Azure AD. This can happen if the user is using Internet Explorer or Edge, and the web app sending the silent sign-in request is in different IE security zone than the Azure AD endpoint (login.microsoftonline.com)`
 
 ## Workarounds
-Please make sure to test that your issue is occurring only on the specific version of Edge browser and works on the other browsers before adopting these workarounds.
-
+Please make sure to test that your issue is occurring only on the specific version of Edge browser and works on the other browsers before adopting these workarounds.  
 1. As a first step to get around these issues, please ensure that the application domain and `login.microsoftonline.com` are added as trusted sites in the security settings of the browser, so that they belong to the same security zone.
 To do so, please follow these steps:
 - Open **Internet Explorer** and click on the **settings** (gear icon) in the top right corner
@@ -23,6 +22,19 @@ To do so, please follow these steps:
 - Under the **Trusted Sites** option, click on the **sites** button and add the URLs in the dialog box that opens.
 
 2. As mentioned before, since only the session storage is cleared during the regular navigation, you may configure ADAL.js to use the local storage instead. This can be set as the `cacheLocation` config parameter while initializing ADAL.
+
+**In JavaScript**
+```
+    window.config = {
+        instance: 'https://login.microsoftonline.com/', 
+        tenant: 'Enter your tenant name here',
+        clientId: 'Enter your client ID here',
+        redirectUri: 'Enter the redirect Url',
+        cacheLocation: 'localStorage', 
+    };
+    var authContext = new AuthenticationContext(config);
+```  
+**In Angular**
 ```
     adalProvider.init(
         {
