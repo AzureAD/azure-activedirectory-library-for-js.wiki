@@ -122,3 +122,10 @@ Starting in 1.0.12, Adal added timeout to acquireToken method. It waits for 6 se
 
 ## Q8. Issues authenticating and acquiring tokens due to infinite redirect loops only on the Edge browser
 Certain issues have been reported when using ADAL.js with the Microsoft Edge version 40.15063.0.0. Please take a look at [this page of known issues](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/Known-issues-on-Edge) for details and workarounds before filing a new issue.
+
+## Q9. How to handle `interaction_required` error due to conditional access policy
+If your application is using ADAL.js to access a resource protected by a conditional access policy, it is possible you will run into the `interaction_required` error. Based on the need of your application, you can extract additional claims from the error and call `acquireTokenPopup` or `acquireTokenRedirect` to trigger another interactive authentication for the user to satisfy. Here are a few code samples for this case: 
+* [JS SPA sample](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca/blob/master/TodoListSPA/app.js)
+* [AngularJS sample](https://github.com/Azure-Samples/active-directory-angularjs-singlepageapp/blob/master/TodoSPA/App/Scripts/todoListCtrl.js)
+
+To learn more about these scenarios please read the [conditional access article](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer#scenario-single-page-app-spa-using-adaljs). 
