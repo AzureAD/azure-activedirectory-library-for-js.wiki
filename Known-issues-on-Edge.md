@@ -1,3 +1,4 @@
+# 1. Issues due to security zones
 We had multiple reports of issues with authentication since the update of the **Microsoft Edge browser version to 40.15063.0.0**. We are tracking these and have informed the Edge team. While the Edge team works on a resolution, here is a description of the frequently occurring issues and the possible workarounds that can be implemented.
 
 ## Cause
@@ -55,3 +56,9 @@ To do so, please follow these steps:
         );
 ```
 Please note, this will not solve the issue for InPrivate browsing since both session and local storage are cleared.
+
+# 2. Issues due to popup blockers
+
+There are cases when popups are blocked in IE or Edge, for example when a second popup occurs during multi-factor authentication. You will get an alert in the browser to allow for the popup once or always. If you choose to allow, the browser opens the popup window automatically and returns a `null` handle for it. As a result, the library does not have a handle for the window and there is no way to close the popup window. The same issue does not happen in Chrome when it prompts you to allow popups because it does not automatically open a popup window.
+ 
+As a workaround, developers will need to allow popups in IE and Edge before they start using their app to avoid this issue. 
