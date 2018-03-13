@@ -14,7 +14,6 @@
 - [Error Handling](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-devhowto-adal-error-handling#acquiretokensilent)
 - [Auth Telemetry](Telemetry)
 - [Logging](Logging)
-- [Doze and App Standby](Handle-Doze-and-App-Standby)
 
 ### FAQ & Common Issues
 - [FAQ](FAQ)
