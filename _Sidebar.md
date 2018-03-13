@@ -16,7 +16,7 @@
 - [Logging](Logging)
 
 ### FAQ & Common Issues
-- [FAQ](FAQ)
+- [FAQS](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/FAQs)
 
 ### News
 - [Releases](https://github.com/AzureAD/azure-activedirectory-library-for-js/releases)
