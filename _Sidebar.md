@@ -14,7 +14,7 @@
 - [Error Handling](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-devhowto-adal-error-handling#acquiretokensilent)
 - [Auth Telemetry](Telemetry)
 - [Logging](Logging)
-- [Edge issues](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/Known-issues-on-Edge)
+- [Microsoft Edge issues](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/Known-issues-on-Edge)
 
 ### FAQ & Common Issues
 - [FAQS](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/FAQs)
