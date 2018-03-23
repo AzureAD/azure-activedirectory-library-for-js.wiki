@@ -5,8 +5,7 @@
 - [SSO](sso)
 
 ### Configure, build, and test
-- [Build in Gradle](build-in-gradle)
-- [Build in Maven](Maven)
+- [Install and build]()
 - [Running tests](Running-Tests)
 - [Fiddler](How-to-listen-to-httpUrlConnection-in-browser-app-from-Fiddler)
 
