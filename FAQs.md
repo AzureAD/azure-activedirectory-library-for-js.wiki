@@ -33,14 +33,14 @@ The root cause for this is same as [Q1](https://github.com/AzureAD/azure-actived
 ## Q4. I get this error "Refused to display ... in a frame because it set 'X-Frame-Options' to 'DENY'.
 
 The root cause for this is same as [Q1](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/FAQs#q1-my-app-is-re-loading-every-time-adal-renews-a-token-what-can-i-do). Please try one of the solutions suggested in the answer.
-   
+
 ## Q5. How to use a Popup for Login/Authentication process?
 Out-of-box support is provided in 1.0.12 and later versions of adal. Developers only need to set `popUp: true` on the config object.
 
 **For older versions:**  
 Developers can use the `displayCall` method on the config object to define custom way of handling navigation during login process.
 
-**Explaining Code Snippet:** The `displayCall` function opens a popup window and sets it's location to the login request url created by adal. It then sets up a timer that periodically checks if the pop up window URL contains the redirect URL, which will happen when login process is completed. When the above condition is true, it copies the hash of the popup window and move it to the hash of the main browser window. It then calls the Adal's handleWindowCallback method to extract the hash from the main window and close the pop up window. For all this to work, the redirect Uri of the application registered in Azure AD should match the redirectUri property of the config object. 
+**Explaining Code Snippet:** The `displayCall` function opens a popup window and sets it's location to the login request url created by adal. It then sets up a timer that periodically checks if the pop up window URL contains the redirect URL, which will happen when login process is completed. When the above condition is true, it copies the hash of the popup window and move it to the hash of the main browser window. It then calls the Adal's handleWindowCallback method to extract the hash from the main window and close the pop up window. For all this to work, the redirect Uri of the application registered in Azure AD should match the redirectUri property of the config object.
 Below are the code snippets that you can add to the config object of your apps:
 * **Code snippet for apps using plain Adal:**
 ```
@@ -103,10 +103,10 @@ One thing to note is that the Redirect URL is set to the app's root page by defa
 **Cause**: This error occurs when adal sends a request to Azure AD to get a new access_token or id_token but there is no valid authentication cookie sent along with the request. As a result, AAD cannot identify the user and returns the above error. One of the following might be the reason for not sending the cookie:
 
 * **Cookie Expired**: If the authentication cookie, set up by Azure AD when user logged in, is expired or deleted. Usually, the cookie is valid until browsing session is valid which means closing the browser or leaving the browser idle for extended time can delete/expire the cookie.  
-**Solution:** User needs to check the "Keep Me Signed In" checkbox if the authentication session should be persisted for longer period of time. Otherwise, application needs to log back the user in to create a new session. 
+**Solution:** User needs to check the "Keep Me Signed In" checkbox if the authentication session should be persisted for longer period of time. Otherwise, application needs to log back the user in to create a new session.
 
 * **Using IE/Edge**: The token acquisition happens using iframes. IE/Edge have security zones that prevent sending cookies in an iframe if the iframe's and main app's domains are in different security zones. This means if your app's domain and AzureAD authority url are in different security zones, browser will not send the AAD cookie in the iframe request.  
-**Solution:** Both app and azureAD url need to be in the same security zone.
+**Solution:** Both app and Azure AD authority url need to be in the same security zone.
 
 * **3rd Party Cookies Blocked**: If the 3rd party cookies are blocked by the browser, then cookies will not be sent along in the token request.  
 **Solution:** User (or admin) needs to allow the 3rd party cookies for adal JS to work properly.
@@ -124,8 +124,8 @@ Starting in 1.0.12, Adal added timeout to acquireToken method. It waits for 6 se
 Certain issues have been reported when using ADAL.js with the Microsoft Edge version 40.15063.0.0. Please take a look at [this page of known issues](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/Known-issues-on-Edge) for details and workarounds before filing a new issue.
 
 ## Q9. How to handle `interaction_required` error due to conditional access policy
-If your application is using ADAL.js to access a resource protected by a conditional access policy, it is possible you will run into the `interaction_required` error. Based on the need of your application, you can extract additional claims from the error and call `acquireTokenPopup` or `acquireTokenRedirect` to trigger another interactive authentication for the user to satisfy. Here are a few code samples for this case: 
+If your application is using ADAL.js to access a resource protected by a conditional access policy, it is possible you will run into the `interaction_required` error. Based on the need of your application, you can extract additional claims from the error and call `acquireTokenPopup` or `acquireTokenRedirect` to trigger another interactive authentication for the user to satisfy. Here are a few code samples for this case:
 * [JS SPA sample](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca/blob/master/TodoListSPA/app.js)
 * [AngularJS sample](https://github.com/Azure-Samples/active-directory-angularjs-singlepageapp/blob/master/TodoSPA/App/Scripts/todoListCtrl.js)
 
-To learn more about these scenarios please read the [conditional access article](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer#scenario-single-page-app-spa-using-adaljs). 
+To learn more about these scenarios please read the [conditional access article](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer#scenario-single-page-app-spa-using-adaljs).
