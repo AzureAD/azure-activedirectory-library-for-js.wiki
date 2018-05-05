@@ -42,7 +42,7 @@ You can use ADAL JS as follows in a plain JavaScript application without any fra
     ```
     **Multi-Tenant config**
 
-    By default, you have multi-tenant support. ADAL will set tenant to 'common', if it is not specified in the config. This allows any Microsoft account to authenticate to your application. If you are not interested in multi-tenant behavior, you will need to set the ```tenant``` property as shown below.
+    By default, you have multi-tenant support. ADAL will set tenant to 'common', if it is not specified in the config. This allows any Microsoft account to authenticate to your application. If you are not interested in multi-tenant behavior, you will need to set the `tenant` property as shown below.
 
     ```js
     window.config = {
@@ -59,11 +59,14 @@ You can use ADAL JS as follows in a plain JavaScript application without any fra
     ```js
     window.config = {
         clientId: 'g075edef-0efa-453b-997b-de1337c29185',
-        cacheLocation: 'localStorage' // optional cache location. Default is sessionStorage
+        cacheLocation: 'localStorage' // Default is sessionStorage
     };
     ```
     Tokens are accessible from JavaScript since ADAL.JS is using HTML5 browser storage. It is recommended to prompt users to login again for important operations in your app.
     You should also protect your site for XSS. Please check the article here: [https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet](https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet)
+
+    You can read further details about the other [configurable options here](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/Config-authentication-context).
+
 
 3. You can then trigger the login and logout methods using the authentication context instance.
     ```js
@@ -77,6 +80,8 @@ You can use ADAL JS as follows in a plain JavaScript application without any fra
     ```
 
     Refer this [sample](https://github.com/Azure-Samples/active-directory-javascript-singlepageapp-dotnet-webapi) for a full implementation example.
+
+4. Learn how to use ADAL JS to [acquire tokens](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/Acquire-tokens) for APIs.
 
 ### In AngularJS
 
@@ -96,7 +101,7 @@ ADAL also provides an AngularJS wrapper as adal-angular.js. Below you can find a
     var app = angular.module('demoApp', ['ngRoute', 'AdalAngular']);
     ```
 
-  *Note:* When HTML5 mode is configured, ensure the $locationProvider hashPrefix is set
+    *Note:* When HTML5 mode is configured, ensure the $locationProvider hashPrefix is set
 
     ```js
     // using '!' as the hashPrefix but can be a character of your choosing
@@ -215,3 +220,4 @@ ADAL also provides an AngularJS wrapper as adal-angular.js. Below you can find a
 
     }]);
     ```
+You can learn more about the ADAL Angular wrapper [here](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/ADAL-angular).

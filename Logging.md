@@ -1,5 +1,3 @@
-### Logging
-
 ADAL JS provides a way for applications to perform logging for debugging purposes.
 You can add the code below in your app.js file to enable logging. Implement the `log` method depending on how you want to redirect logs.
 

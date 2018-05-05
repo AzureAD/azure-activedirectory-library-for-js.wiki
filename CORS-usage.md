@@ -1,5 +1,3 @@
-## CORS usage
-
 To make CORS API calls, you need to specify the list of API endpoints in the `endpoints` config option.
 
 Example Angular JS snippet:
@@ -40,4 +38,4 @@ app.factory('contactService', ['$http', function ($http) {
     return serviceFactory;
 }]);
 ```
-You can check out this full [ sample](https://github.com/AzureADSamples/SinglePageApp-WebAPI-AngularJS-DotNet) for a CORS API example.
+You can check out this full [sample](https://github.com/AzureADSamples/SinglePageApp-WebAPI-AngularJS-DotNet) for a CORS API example.
