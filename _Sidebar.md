@@ -25,5 +25,5 @@
 
 ### Other resources
 - [ADAL Reference](ADAL-reference)
-- [Code Sample](https://github.com/Azure-Samples/active-directory-javascript-singlepageapp-dotnet-webapi)
+- [Code Samples](Code-samples)
 - [Azure AD Developer guide](https://aka.ms/aaddev)
