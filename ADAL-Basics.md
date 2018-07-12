@@ -26,7 +26,7 @@ Please refer [Login APIs](Login-methods)
 
 
 ### Calling Acquire Token APIs    
-Please refer [acquire tokens](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/Acquire-tokens)
+Please refer [Acquire tokens APIs](Acquire-tokens)
 
 
 ### samples
