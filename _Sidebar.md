@@ -3,9 +3,9 @@
 - [ADAL Basics](ADAL-basics)
 - [Installation](Installation)
 - [Register your app with AAD](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-integrating-applications)
-- [Configure AuthenticationContext](Config-authentication-context)
+- [Initialize ADAL](Config-authentication-context)
 - [Login APIs](Login-methods)
-- [Acquire tokens for APIs](Acquire-tokens)
+- [Acquire tokens APIs](Acquire-tokens)
 - [ADAL Angularjs](ADAL-angularjs)
 
 ### Configure, build, and test
