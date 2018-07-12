@@ -1,24 +1,5 @@
 Before using ADAL JS, follow the instructions to [register your application](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-integrating-applications) on the Azure portal. Also, make sure to [enable the OAuth 2.0 implicit flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-integrating-applications#enabling-oauth-20-implicit-grant-for-single-page-applications) which is used by ADAL JS to get tokens.
 
-## Installation
-
-You have multiple ways of getting ADAL JS:
-
-Via NPM:
-
-    npm install adal-angular
-
-*Note:* Currently there is one NPM package providing both the plain JS library (adal.js) and the AngularJS wrapper (adal-angular.js).
-
-Via CDN:
-
-    <!-- Latest compiled and minified JavaScript -->
-    <script src="https://secure.aadcdn.microsoftonline-p.com/lib/1.0.17/js/adal.min.js"></script>
-    <script src="https://secure.aadcdn.microsoftonline-p.com/lib/1.0.17/js/adal-angular.min.js"></script>
-
-Via Bower:
-
-    $ bower install adal-angular
 
 ## Usage
 
