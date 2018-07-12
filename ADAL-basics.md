@@ -17,7 +17,7 @@ You can use ADAL JS as follows in a plain JavaScript application without any fra
 2. Initialize ADAL authentication context with the Azure AD app registration coordinates at config time. The minimum required config to initialize ADAL is:
     ```js
     window.config = {
-       clientId: 'Your aplication's client_id'
+       clientId: "Your aplication's client_id"
     };
     var authContext = new AuthenticationContext(config);
     ```
