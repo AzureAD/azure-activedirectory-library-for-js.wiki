@@ -29,4 +29,5 @@ Please refer [Login APIs](Login-methods)
 Please refer [acquire tokens](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/Acquire-tokens)
 
 
-Refer this [sample](https://github.com/Azure-Samples/active-directory-javascript-singlepageapp-dotnet-webapi) for a full implementation example.
+### samples
+Please refer [sample](samples) for a full implementation example.
