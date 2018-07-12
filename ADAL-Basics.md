@@ -30,4 +30,4 @@ Please refer [acquire tokens](https://github.com/AzureAD/azure-activedirectory-l
 
 
 ### samples
-Please refer [sample](samples) for a full implementation example.
+Please refer [sample](Code-samples) for a full implementation example.
