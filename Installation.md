@@ -2,7 +2,7 @@
 
 You have multiple ways of getting ADAL JS:
 
-Via NPM:
+Via NPM (https://www.npmjs.com/package/adal-angular):
 
     npm install adal-angular
 
