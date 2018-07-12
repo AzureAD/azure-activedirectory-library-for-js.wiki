@@ -86,18 +86,11 @@ If you allow multi-tenant authentication, and you do not wish to allow all Micro
 
    
 ### Calling Login APIs
-3. You can then trigger the login and logout methods using the authentication context instance.
-```js
-    $signInButton.click(function () {
-        authContext.login();
-    });
+Please refer [Login APIs](Login-methods)
 
-    $signOutButton.click(function () {
-        authContext.logOut();
-    });
-```
 
-    Refer this [sample](https://github.com/Azure-Samples/active-directory-javascript-singlepageapp-dotnet-webapi) for a full implementation example.
+### Calling Acquire Token APIs    
+Please refer [acquire tokens](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/Acquire-tokens)
 
-4. Learn how to use ADAL JS to [acquire tokens](https://github.com/AzureAD/azure-activedirectory-library-for-java/wiki/Acquire-tokens) for APIs.
 
+Refer this [sample](https://github.com/Azure-Samples/active-directory-javascript-singlepageapp-dotnet-webapi) for a full implementation example.
