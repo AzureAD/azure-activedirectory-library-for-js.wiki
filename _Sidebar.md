@@ -4,7 +4,7 @@
 - [Installation](Installation)
 - [Register your app with AAD](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-integrating-applications)
 - [Configure AuthenticationContext](Config-authentication-context)
-- [Login users](Login-methods)
+- [Login APIs](Login-methods)
 - [Acquire tokens for APIs](Acquire-tokens)
 - [ADAL Angularjs](ADAL-angularjs)
 
