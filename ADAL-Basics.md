@@ -11,22 +11,20 @@ Please refer [Installation](Installation)
 ### Include a reference to ADAL (In JavaScript)
 
 You can use ADAL JS as follows in a plain JavaScript application without any frameworks.Include a reference to adal.js in your main application index page before your application scripts.
-
-    ```html
+```html
     <script src="App/Scripts/adal.js"></script>
     <script src="App/Scripts/app.js"></script>
-    ```
+```
 
 ### Initialization of ADAL
 
 Initialize ADAL authentication context with the Azure AD app registration coordinates at config time. The minimum required config to initialize ADAL is:
-
-    ```js
+```js
     window.config = {
        clientId: "Your application's client_id"
     };
     var authContext = new AuthenticationContext(config);
-    ```
+```    
  
 ### Configurable Options:-
    
@@ -34,15 +32,14 @@ The configurable options for AuthenticationContext are:
 
 **clientId (mandatory)** - The application ID assigned to your app by Azure AD during registration.
 
-**tenant**(Optional) - The ID or domain name of the Azure AD tenant used for authentication. The default value is 'common' which allows multi-tenant authentication.
+**tenant** - The ID or domain name of the Azure AD tenant used for authentication. The default value is 'common' which allows multi-tenant authentication.
 This allows any Microsoft account to authenticate to your application. If you are not interested in multi-tenant behavior, you will need to set the 'tenant' property as shown below.
-
-    ```js
+```js
       window.config = {
          tenant: "52d4b072-9470-49fb-8721-bc3a1c9912a1", // Optional by default, it sends common
          clientId: "g075edef-0efa-453b-997'-de1337c29185"
        };
-    ```
+```
     
 If you allow multi-tenant authentication, and you do not wish to allow all Microsoft account users to use your application, you must provide your own method of filtering the token issuers to only those tenants who are allowed to login.
 
@@ -53,12 +50,12 @@ If you allow multi-tenant authentication, and you do not wish to allow all Micro
 
 **cacheLocation** - ADAL caches tokens in the browser storage which defaults to 'sessionStorage'. You can set this to either 'localStorage' or 'sessionStorage'.
 
-    ```js
+```js
     window.config = {
         clientId: 'g075edef-0efa-453b-997b-de1337c29185',
         cacheLocation: 'localStorage' // Default is sessionStorage
     };
-    ```
+```
     Tokens are accessible from JavaScript since ADAL.JS is using HTML5 browser storage. It is recommended to prompt users to login again for important operations in your app.
     You should also protect your site for XSS. Please check the article here: [https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet](https://www.owasp.org/index.php/XSS_(Cross_Site_Scripting)_Prevention_Cheat_Sheet)
 
@@ -88,8 +85,9 @@ If you allow multi-tenant authentication, and you do not wish to allow all Micro
 **extraQueryParameter** - This config allows you to pass additional query string parameters in the authorization requests to Azure AD. For example, you can pass a login hint to Azure AD to use an select a specific user session as {extraQueryParameter: 'login_hint=<upn>'}.
 
    
+### Calling Login APIs
 3. You can then trigger the login and logout methods using the authentication context instance.
-    ```js
+```js
     $signInButton.click(function () {
         authContext.login();
     });
@@ -97,7 +95,7 @@ If you allow multi-tenant authentication, and you do not wish to allow all Micro
     $signOutButton.click(function () {
         authContext.logOut();
     });
-    ```
+```
 
     Refer this [sample](https://github.com/Azure-Samples/active-directory-javascript-singlepageapp-dotnet-webapi) for a full implementation example.
 
