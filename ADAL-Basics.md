@@ -7,23 +7,23 @@ Before using ADAL JS, follow the instructions to [register your application](htt
 
 Please refer [Installation](Installation)
 
-## Usage
 
-### In JavaScript
+### Include a reference to ADAL (In JavaScript)
 
-You can use ADAL JS as follows in a plain JavaScript application without any frameworks.
-
-1. Include a reference to adal.js in your main application index page before your application scripts.
+You can use ADAL JS as follows in a plain JavaScript application without any frameworks.Include a reference to adal.js in your main application index page before your application scripts.
 
     ```html
     <script src="App/Scripts/adal.js"></script>
     <script src="App/Scripts/app.js"></script>
     ```
 
-2. Initialize ADAL authentication context with the Azure AD app registration coordinates at config time. The minimum required config to initialize ADAL is:
+### Initialization of ADAL
+
+Initialize ADAL authentication context with the Azure AD app registration coordinates at config time. The minimum required config to initialize ADAL is:
+
     ```js
     window.config = {
-       clientId: "Your aplication's client_id"
+       clientId: "Your application's client_id"
     };
     var authContext = new AuthenticationContext(config);
     ```
@@ -69,7 +69,7 @@ If you allow multi-tenant authentication, and you do not wish to allow all Micro
 
 **anonymousEndpoints** - Array of routes or API URIs for which adal-angular will not attach a token on outgoing requests to these endpoints. Defaults to 'null'.
 
-**popUp **- Set this to true to enable login in a pop-up window instead of a full page redirect. Defaults to 'false'.
+**popUp**- Set this to true to enable login in a pop-up window instead of a full page redirect. Defaults to 'false'.
 
 **localLoginUrl** - Set this to allow adal-angular library to redirect the user to your custom login page when protecting routes requiring login. Defaults to 'null'.
 
@@ -83,7 +83,7 @@ If you allow multi-tenant authentication, and you do not wish to allow all Micro
 
 **loadFrameTimeout** - This is the number of milliseconds of inactivity in the Iframe before a token renewal response from Azure AD is considered timed out. The default value is 6 seconds.
 
-**correlationId **- Set this to a unique identifier used to map the request with the response for debugging purposes. Defaults to RFC4122 version 4 guid (128 bits).
+**correlationId** - Set this to a unique identifier used to map the request with the response for debugging purposes. Defaults to RFC4122 version 4 guid (128 bits).
 
 **extraQueryParameter** - This config allows you to pass additional query string parameters in the authorization requests to Azure AD. For example, you can pass a login hint to Azure AD to use an select a specific user session as {extraQueryParameter: 'login_hint=<upn>'}.
 
