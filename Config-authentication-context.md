@@ -49,7 +49,8 @@ If you allow multi-tenant authentication, and you do not wish to allow all Micro
     You can read further details about the other [configurable options here](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/Config-authentication-context).
 
 
-**endpoints** - This is a map of protected resources. Mapping of  API-URi to ResourceId {API URI-ResourceId} used by adal-angular for automatically attaching tokens when intercepting web API calls. Defaults to 'null'.This is required only for CORS calls.
+**endpoints** - This is a map of protected resources. Mapping of  API-URi to ResourceId {API URI-ResourceId} used by adal-angular for automatically attaching tokens when intercepting web API calls. Defaults to 'null'.This is required only for CORS calls. 
+More details about this configuration can be found here [CORS Usage](CORS-usage).
 
 **anonymousEndpoints** - Array of routes or API URIs for which adal-angular will not attach a token on outgoing requests to these endpoints. Defaults to 'null'.
 
