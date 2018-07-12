@@ -8,9 +8,8 @@
 - [Acquire tokens APIs](Acquire-tokens)
 - [ADAL Angularjs](ADAL-angularjs)
 
-### Configure, build, and test
-- [Install and build](ADAL-basics#installation)
-- [Running tests](Running-Tests)
+### Build and run tests
+- [Build & Run tests](Running-Tests)
 
 ### Advanced topics
 - [CORS Usage](CORS-usage)
