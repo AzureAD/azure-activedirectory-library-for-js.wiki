@@ -6,7 +6,7 @@
 - [Configure AuthenticationContext](Config-authentication-context)
 - [Login users](Login-methods)
 - [Acquire tokens for APIs](Acquire-tokens)
-- [ADAL Angular](ADAL-angular)
+- [ADAL Angularjs](ADAL-angularjs)
 
 ### Configure, build, and test
 - [Install and build](ADAL-basics#installation)
