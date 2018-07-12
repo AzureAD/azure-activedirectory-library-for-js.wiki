@@ -1,6 +1,7 @@
 ### Getting started with ADAL JavaScript
 - [Home](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki)
 - [ADAL Basics](ADAL-basics)
+- [Installation](Installation)
 - [Register your app with AAD](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-integrating-applications)
 - [Configure AuthenticationContext](Config-authentication-context)
 - [Login users](Login-methods)
