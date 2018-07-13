@@ -71,4 +71,4 @@ More details about this configuration can be found here [CORS Usage](CORS-usage)
 **correlationId** - Set this to a unique identifier used to map the request with the response for debugging purposes. Defaults to RFC4122 version 4 guid (128 bits).
 
 **extraQueryParameter** - This config allows you to pass additional query string parameters in the authorization requests to Azure AD. For example, you can pass a login hint to Azure AD to use an select a specific user session as {extraQueryParameter: 'login_hint=<upn>'}.
-
+You can also pass the prompt parameter and this will be use only for login API. The possible values for prompt are prompt=none and prompt=select_account. Currently login API doesn't attach any prompt to the request by default.
