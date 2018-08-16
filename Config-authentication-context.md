@@ -1,3 +1,11 @@
+## Loading the library
+
+If you use a CDN, the `AuthenticationContext` is defined in global scope, and you can just start using it.
+
+If you're building your project with e.g. Webpack, you need to import a reference to it:
+
+    import * as AuthenticationContext from 'adal-angular/lib/adal'
+
 ## AuthenticationContext
 
 AuthenticationContext is the main construct in ADAL JS which represents a connection to Azure AD.
