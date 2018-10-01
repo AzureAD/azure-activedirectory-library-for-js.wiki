@@ -18,7 +18,7 @@ window.config = {
 
 var authContext = new AuthenticationContext(config);
 ```
-clientId is the only manatory parameter to the AuthenticationContext constructor.
+clientId is the only mandatory parameter to the AuthenticationContext constructor.
 
 
 ### Configurable Options:-
