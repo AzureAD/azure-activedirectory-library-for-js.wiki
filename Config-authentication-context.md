@@ -21,7 +21,7 @@ var authContext = new AuthenticationContext(config);
 clientId is the only mandatory parameter to the AuthenticationContext constructor.
 
 
-### Configurable Options:-
+### Configurable Options:
    
 The configurable options for AuthenticationContext are:
 
