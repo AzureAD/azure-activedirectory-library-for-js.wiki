@@ -80,3 +80,5 @@ More details about this configuration can be found here [CORS Usage](CORS-usage)
 
 **extraQueryParameter** - This config allows you to pass additional query string parameters in the authorization requests to Azure AD. For example, you can pass a login hint to Azure AD to use an select a specific user session as {extraQueryParameter: 'login_hint=<upn>'}.
 You can also pass the prompt parameter and this will be use only for login API. The recommended value for prompt is 'select_account' for login. Currently login API doesn't attach any prompt to the request by default.
+
+navigateToLoginRequestUrl(Optional): Ability to turn off default navigation to start page after login. Default is true. This is used only for redirect flows.
