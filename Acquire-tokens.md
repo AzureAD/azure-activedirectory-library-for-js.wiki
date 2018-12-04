@@ -8,7 +8,7 @@ When an authenticated user session exists with Azure AD, this method allows the 
 authContext.acquireToken(resource, callback)
 ```
 
-* `resource` - The App ID or URI of the resource API for which to get token. The OAuth 2.0 [implicit flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-understanding-oauth2-implicit-grant) in Azure AD is designed to return an ID token when the resource for which the token is being requested is the same as the client application. In other words, when the JS client uses ADAL JS to request a token for its own backend web API, an ID token is returned and cached by the library. This ID token can then be used as a bearer token in the calls to your application's backend API.
+* `resource` - The App ID or URI of the resource API for which to get token. The OAuth 2.0 [implicit flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-understanding-oauth2-implicit-grant) in Azure AD is designed to return an ID token when the resource for which the token is being requested is the same as the client application. In other words, when the JS client uses ADAL JS to request a token for its own backend web API registered with same App ID as the client, an ID token is returned and cached by the library. Note that in this case the resource should be set to the App ID of the client (App ID URI will not work). This ID token can then be used as a bearer token in the calls to your application's backend API.
 
 * `callback` - The user defined function to handle the token response or use the returned token. It will be called with token or error.
 
@@ -22,7 +22,7 @@ This method allows you to acquire tokens for the resource by prompting user auth
 authContext.acquireTokenRedirect(resource, extraQueryParameters, claims);
 ```
 
-* `resource` - The App ID or URI of the resource API for which to get token. The OAuth 2.0 [implicit flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-understanding-oauth2-implicit-grant) in Azure AD is designed to return an ID token when the resource for which the token is being requested is the same as the client application. In other words, when the JS client uses ADAL JS to request a token for its own backend web API, an ID token is returned and cached by the library. This ID token can then be used as a bearer token in the calls to your application's backend API.
+* `resource` - The App ID or URI of the resource API for which to get token. The OAuth 2.0 [implicit flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-understanding-oauth2-implicit-grant) in Azure AD is designed to return an ID token when the resource for which the token is being requested is the same as the client application. In other words, when the JS client uses ADAL JS to request a token for its own backend web API registered with same App ID as the client, an ID token is returned and cached by the library. Note that in this case the resource should be set to the App ID of the client (App ID URI will not work). This ID token can then be used as a bearer token in the calls to your application's backend API.
 
 * `extraQueryParameter` - This config allows you to pass additional query string parameters in the authorization requests to Azure AD.
 For example, you can pass a login hint to Azure AD to use an select a specific user session as `{extraQueryParameter: 'login_hint=<upn>'}`.
@@ -37,7 +37,7 @@ This method allows you to acquire tokens for the resource by prompting user auth
 authContext.acquireTokenPopup(resource, extraQueryParameters, claims, callback);
 ```
 
-* `resource` - The App ID or URI of the resource API for which to get token. The OAuth 2.0 [implicit flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-understanding-oauth2-implicit-grant) in Azure AD is designed to return an ID token when the resource for which the token is being requested is the same as the client application. In other words, when the JS client uses ADAL JS to request a token for its own backend web API, an ID token is returned and cached by the library. This ID token can then be used as a bearer token in the calls to your application's backend API.
+* `resource` - The App ID or URI of the resource API for which to get token. The OAuth 2.0 [implicit flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-understanding-oauth2-implicit-grant) in Azure AD is designed to return an ID token when the resource for which the token is being requested is the same as the client application. In other words, when the JS client uses ADAL JS to request a token for its own backend web API registered with same App ID as the client, an ID token is returned and cached by the library. Note that in this case the resource should be set to the App ID of the client (App ID URI will not work). This ID token can then be used as a bearer token in the calls to your application's backend API.
 
 * `extraQueryParameter` - This config allows you to pass additional query string parameters in the authorization requests to Azure AD.
 For example, you can pass a login hint to Azure AD to use an select a specific user session as `{extraQueryParameter: 'login_hint=<upn>'}`.
