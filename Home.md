@@ -10,7 +10,7 @@ In this wiki, you can find information about the features, functionality, known 
 
  2. **Pre-requisite**: Before using ADAL JS you will have to [register your applications with Azure AD](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-integrating-applications).
 
-3. Refer [ADAL angular](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/ADAL-angular) for the AngularJS wrapper concepts.
+3. Refer [ADAL angular](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/ADAL-angularjs) for the AngularJS wrapper concepts.
 
 4. Refer [FAQ](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/FAQs) for common issues and known bugs.
 
