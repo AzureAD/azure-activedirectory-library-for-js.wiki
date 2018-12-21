@@ -129,3 +129,11 @@ If your application is using ADAL.js to access a resource protected by a conditi
 * [AngularJS sample](https://github.com/Azure-Samples/active-directory-angularjs-singlepageapp/blob/master/TodoSPA/App/Scripts/todoListCtrl.js)
 
 To learn more about these scenarios please read the [conditional access article](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer#scenario-single-page-app-spa-using-adaljs).
+
+## Q10. How to pass custom state parameter value in ADAL.js authentication request? For example: When you want to pass the page the user is or custom info to your redirect uri.
+
+The state parameter as defined by OAuth2 is used for security to prevent cross-site request forgery attacks. It can also be used to encode information of the app's state before redirect.
+The Adal.js library uses the implicit grant flow which depends on the token being returned in the URL fragment in the browser. As a result, the query parameters cannot be added in the redirect URI and get trimmed off.  The above recommendation to use state parameter for passing custom state applies to server side authentication flows since the state is preserved by the server. ADAL.js sets the state parameter in the browser storage such as localStorage and uses it to verify the response for security. You can similarly set and read your custom data as a separate parameter in the browser storage as well.
+
+Having said that, the new MSAL.js library provides the feature in v0.2.1 to pass your custom state as part of the [config options](https://github.com/AzureAD/microsoft-authentication-library-for-js/wiki/MSAL-basics#configuration-options). 
+
