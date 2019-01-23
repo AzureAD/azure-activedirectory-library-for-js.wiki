@@ -19,6 +19,7 @@
 ### FAQ & Common Issues
 - [FAQS](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/FAQs)
 - [Microsoft Edge & IE issues](https://github.com/AzureAD/azure-activedirectory-library-for-js/wiki/Known-issues-on-Edge)
+- [Safari issue](Known-issue-on-Safari)
 
 ### News
 - [Releases](https://github.com/AzureAD/azure-activedirectory-library-for-js/releases)
