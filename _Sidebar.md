@@ -12,6 +12,7 @@
 - [Build & Run tests](Running-Tests)
 
 ### Advanced topics
+- [SSO](Sso)
 - [CORS Usage](CORS-usage)
 - [Error Handling](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-devhowto-adal-error-handling#error-cases-and-actionable-steps-single-page-applications-adaljs)
 - [Logging](Logging)
