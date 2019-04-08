@@ -1,3 +1,0 @@
-Nothing!
-Something?
-Everything.
