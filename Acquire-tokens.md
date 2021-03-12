@@ -29,6 +29,8 @@ For example, you can pass a login hint to Azure AD to use an select a specific u
 
 * `claims` - In cases where the silent token request fails due to a [Conditional Access](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-conditional-access-developer) claims challenge, the interactive request requires the claims to be passed to Azure AD so that the user can be prompted appropriately to comply with the CA policy. See [this sample](https://github.com/Azure-Samples/active-directory-dotnet-webapi-onbehalfof-ca) for how to handle CA policy.
 
+To process requests made by `acquireTokenRedirect`, invoke `authContext.handleWindowCallback()` on the page used for the redirect URI.
+
 ### AcquireTokenPopup
 
 This method allows you to acquire tokens for the resource by prompting user authentication in a pop-up window.
