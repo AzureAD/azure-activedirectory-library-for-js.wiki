@@ -23,6 +23,8 @@ var authContext = new AuthenticationContext(config);
 authContext.login();
 ```
 
+To process interactive login requests, invoke `authContext.handleWindowCallback()` on the page used for the redirect URI.
+
 ### ID tokens and User info
 ADAL JS uses the OAuth 2.0 [implicit flow](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-dev-understanding-oauth2-implicit-grant). As a result, the sign-in flow in ADAL JS authenticates the user with Azure AD and also gets an ID token for your application.
 The ID token contains claims about the user which are exposed in the `user.profile` property in ADAL JS . You can get user information as follows:
